@@ -1,0 +1,81 @@
+.symbol-game-container {
+  text-align: center;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  height: 100vh;
+  width: 100vw;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.symbols-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+  max-width: 800px;
+  width: 100%;
+}
+
+.symbol-image {
+  width: 120px;
+  height: 120px;
+  cursor: grab;
+  border: 3px solid #fff;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: border-color 0.3s ease, transform 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.symbol-image:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+
+.symbol-image:hover {
+  border-color: #ffd700;
+  transform: scale(1.05);
+}
+
+.target-box {
+  margin: 30px auto;
+  width: 320px;
+  height: 180px;
+  border: 4px dashed #ffd700;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffd700;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background-color: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 15px #ffd700;
+  transition: background-color 0.3s ease;
+}
+
+.feedback {
+  font-size: 1.8rem;
+  margin-top: 20px;
+  min-height: 2em;
+  font-weight: 600;
+  text-shadow: 0 0 5px rgba(0,0,0,0.7);
+}
+
+.feedback.success {
+  color: #00ff00;
+  text-shadow: 0 0 10px #00ff00;
+}
+
+.feedback.error {
+  color: #ff4500;
+  text-shadow: 0 0 10px #ff4500;
+}

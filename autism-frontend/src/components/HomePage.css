@@ -1,0 +1,67 @@
+.home-page {
+  font-family: Arial, sans-serif;
+  background-color: white;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+}
+
+.navbar {
+  background-color: #1e40af; /* Blue */
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  height: 60px;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.navbar h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  margin-left: 20px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #93c5fd; /* lighter blue */
+}
+
+.home-content {
+  padding: 40px 20px;
+  text-align: center;
+  color: #1e40af;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.home-content h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.home-content p {
+  font-size: 1.2rem;
+}
