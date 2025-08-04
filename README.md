@@ -4,7 +4,7 @@ An intelligent MERN-based web application designed to support children with auti
 
 ---
 
-## 🔥 Key Features
+##  Key Features
 
 ### 🎮 Expression Game
 - Displays a random **emotion prompt** (e.g., "Show Happy").
@@ -55,3 +55,41 @@ A ViT-based model fine-tuned on a **real-world dataset of autistic children’s 
 ```bash
 git clone https://github.com/manohari3299/Autism.git
 cd Autism
+2. Run Flask Server (Emotion Recognition API)
+bash
+Copy
+Edit
+cd face-emotion-api
+pip install -r requirements.txt
+python app.py
+3. Run React Frontend
+bash
+Copy
+Edit
+cd ../client
+npm install
+npm run dev
+4. Run Node.js Backend (if separate from Flask)
+bash
+Copy
+Edit
+cd ../server
+npm install
+npm start
+📁 Project Structure
+bash
+Copy
+Edit
+Autism/
+│
+├── client/                  # React Frontend
+├── server/                  # Express Backend (for general features)
+├── face-emotion-api/       # Flask + ViT-based Emotion Recognition
+│   └── model/               # Saved model.safetensors (not in GitHub)
+
+ Future Features (Planned)
+📅 Visual calendar with emotion tracking
+
+👨‍⚕️ Doctor appointment module
+
+🧑‍🤝‍🧑 Community group chat
