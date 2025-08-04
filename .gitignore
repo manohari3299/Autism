@@ -1,28 +1,41 @@
-# Node.js (React + Express)
+# Node
 node_modules/
 *.log
 .env
-dist/
-build/
+npm-debug.log*
 
-# Python (Flask)
+# Python
 __pycache__/
 *.py[cod]
-.venv/
-env/
-venv/
-*.h5
-*.pt
-*.safetensors
+*.egg-info/
+*.egg
+.env
+*.venv/
 *.pkl
-*.bin
 
-# IDE & system
+# React/Vite
+dist/
+.vite/
 .vscode/
 .DS_Store
 
-# Uploads
-server/uploads/
+# Backend build
+*.db
+*.sqlite3
+*.sqlite
 
-# Jupyter
-.ipynb_checkpoints/
+# ML artifacts
+*.h5
+*.pt
+*.ckpt
+*.onnx
+*.tflite
+
+# Git LFS cache
+.gitattributes
+*.lfs*
+
+# Temp
+temp_emotion_repo/
+*.zip
+*.tar.gz
