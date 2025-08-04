@@ -30,6 +30,11 @@ dist/
 *.ckpt
 *.onnx
 *.tflite
+*.pth
+*.safetensors
+*.bin
+
+
 
 # Git LFS cache
 .gitattributes
@@ -39,3 +44,7 @@ dist/
 temp_emotion_repo/
 *.zip
 *.tar.gz
+# Model files
+face-emotion-api/Emotion_detection_final2.h5
+emotion_model/asd_vit_finetuned_model/model.safetensors
+emotion_model/asd_vit_finetuned_model/training_args.bin
