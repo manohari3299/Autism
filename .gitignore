@@ -1,0 +1,28 @@
+# Node.js (React + Express)
+node_modules/
+*.log
+.env
+dist/
+build/
+
+# Python (Flask)
+__pycache__/
+*.py[cod]
+.venv/
+env/
+venv/
+*.h5
+*.pt
+*.safetensors
+*.pkl
+*.bin
+
+# IDE & system
+.vscode/
+.DS_Store
+
+# Uploads
+server/uploads/
+
+# Jupyter
+.ipynb_checkpoints/

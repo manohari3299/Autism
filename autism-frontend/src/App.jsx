@@ -1,5 +1,4 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Layout from "./components/Layout.jsx";
 import HomePage from "./components/HomePage.jsx";
 import SymbolGame from "./components/SymbolGame.jsx";
 import EmotionPredictor from "./components/EmotionPredictor.jsx";
@@ -8,11 +7,9 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="game" element={<SymbolGame />} />
-          <Route path="face-prediction" element={<EmotionPredictor />} />
-        </Route>
+        <Route path="/" element={<HomePage />} />
+        <Route path="game" element={<SymbolGame />} />
+        <Route path="face-prediction" element={<EmotionPredictor />} />
       </Routes>
     </Router>
   );

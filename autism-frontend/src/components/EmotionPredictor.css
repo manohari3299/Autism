@@ -1,0 +1,85 @@
+/* EmotionPredictor.css */
+
+.emotion-predictor-container {
+  text-align: center;
+  background-color: #f5f7fa; /* soft light background */
+  padding: 2rem;
+  border-radius: 15px;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.emotion-predictor-container h2 {
+  color: #4a4a4a;
+  margin-bottom: 1rem;
+}
+
+.emotion-predictor-container h3 {
+  color: #555;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.emotion-predictor-container p {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+
+.emotion-predictor-checkbox {
+  margin: 1rem 0;
+  font-size: 1rem;
+  color: #444;
+}
+
+.emotion-predictor-webcam {
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 1rem;
+}
+
+.emotion-predictor-button {
+  background-color: #a3c4f3; /* soft blue */
+  border: none;
+  color: #1a1a1a;
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 0.5rem;
+}
+
+.emotion-predictor-button:hover {
+  background-color: #7aa7e9;
+}
+
+.emotion-predictor-input-file {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.emotion-predictor-result {
+  font-weight: 600;
+  margin-top: 1rem;
+  color: #2a2a2a;
+}
+
+.emotion-predictor-feedback {
+  font-weight: 600;
+  margin-top: 0.5rem;
+  color: #4a7a4a; /* green for positive feedback */
+}
+
+.emotion-predictor-feedback.negative {
+  color: #a14a4a; /* red for negative feedback */
+}

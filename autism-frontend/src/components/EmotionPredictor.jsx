@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import axios from "axios";
 import Webcam from "react-webcam";
+import "./EmotionPredictor.css";
 
 function EmotionPredictor() {
   const [file, setFile] = useState(null);
@@ -41,23 +42,25 @@ function EmotionPredictor() {
     }
   };
 
-  const handleUpload = async () => {
-    if (!file) return;
-
-    const formData = new FormData();
-    formData.append("image", file);
-
+  const handlePrediction = async (formData) => {
     try {
-      const res = await axios.post("http://localhost:5001/predict", formData, {
+      const res = await axios.post("http://localhost:5000/predict", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
-      setResult("Prediction: " + res.data.prediction + " (Confidence: " + (res.data.confidence * 100).toFixed(2) + "%)");
-      checkPrediction(res.data.prediction);
+      setResult("Prediction: " + res.data.emotion);
+      checkPrediction(res.data.emotion);
     } catch (err) {
       console.error(err);
       setResult("Prediction failed");
     }
+  };
+
+  const handleUpload = async () => {
+    if (!file) return;
+    const formData = new FormData();
+    formData.append("image", file);
+    await handlePrediction(formData);
   };
 
   const capture = useCallback(async () => {
@@ -65,7 +68,6 @@ function EmotionPredictor() {
     const imageSrc = webcamRef.current.getScreenshot();
     if (!imageSrc) return;
 
-    // Convert base64 to blob
     const byteString = atob(imageSrc.split(",")[1]);
     const mimeString = imageSrc.split(",")[0].split(":")[1].split(";")[0];
     const ab = new ArrayBuffer(byteString.length);
@@ -79,21 +81,11 @@ function EmotionPredictor() {
     const formData = new FormData();
     formData.append("image", webcamFile);
 
-    try {
-      const res = await axios.post("http://localhost:5001/predict", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-
-      setResult("Prediction: " + res.data.prediction + " (Confidence: " + (res.data.confidence * 100).toFixed(2) + "%)");
-      checkPrediction(res.data.prediction);
-    } catch (err) {
-      console.error(err);
-      setResult("Prediction failed");
-    }
+    await handlePrediction(formData);
   }, [webcamRef]);
 
   return (
-    <div style={{ textAlign: "center" }}>
+    <div className="emotion-predictor-container">
       <h2>Facial Emotion Recognition</h2>
       {prompt && (
         <div>
@@ -104,7 +96,7 @@ function EmotionPredictor() {
           )}
         </div>
       )}
-      <div>
+      <div className="emotion-predictor-checkbox">
         <label>
           <input
             type="checkbox"
@@ -120,11 +112,12 @@ function EmotionPredictor() {
             audio={false}
             ref={webcamRef}
             screenshotFormat="image/jpeg"
-            width={320}
-            height={240}
+            width={640}
+            height={480}
+            className="emotion-predictor-webcam"
           />
           <br />
-          <button onClick={capture}>Capture & Predict</button>
+          <button className="emotion-predictor-button" onClick={capture}>Capture & Predict</button>
         </div>
       ) : (
         <div>
@@ -132,12 +125,13 @@ function EmotionPredictor() {
             type="file"
             accept="image/*"
             onChange={(e) => setFile(e.target.files[0])}
+            className="emotion-predictor-input-file"
           />
-          <button onClick={handleUpload}>Predict Emotion</button>
+          <button className="emotion-predictor-button" onClick={handleUpload}>Predict Emotion</button>
         </div>
       )}
-      <p>{result}</p>
-      <p>{feedback}</p>
+      <p className="emotion-predictor-result">{result}</p>
+      <p className={`emotion-predictor-feedback ${feedback.startsWith('❌') ? 'negative' : ''}`}>{feedback}</p>
     </div>
   );
 }
